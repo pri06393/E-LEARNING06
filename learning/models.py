@@ -33,7 +33,18 @@ class Modules(Base):
 # class LearningContent(models.Model):
 #     __tablename__ = "Learning Content"
 #     L_id = models.AutoField(primary_key=True)
-    
+    content_files = Column(String, nullable=True)
+
+class Quiz(Base):
+    __tablename__ = "Quiz"
+    Q_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    Quiz_name = Column(String)
+    M_id = Column(Integer, ForeignKey("Modules.M_id"))
+    quiz_result = relationship("Results", back_populates="result_quiz")
+    quiz_question = relationship("Question", back_populates="question_quiz")
+    quiz_studentans = relationship("StudentAnswer", back_populates="studentans_quiz")
+    quiz_module = relationship("Modules", back_populates="module_quiz")
+
 class Enrollment(Base):
     __tablename__ = "Enrollment"
     E_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
@@ -66,15 +77,7 @@ class Results(Base):
     marks = Column(Integer, unique=True, index=True)
     result_quiz = relationship("Quiz", back_populates="quiz_result")
     result_question = relationship("Question", back_populates="question_result")
-class Quiz(Base):
-    __tablename__ = "Quiz"
-    Q_id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    Quiz_name = Column(String)
-    M_id = Column(Integer, ForeignKey("Modules.M_id"))
-    quiz_result = relationship("Results", back_populates="result_quiz")
-    quiz_question = relationship("Question", back_populates="question_quiz")
-    quiz_studentans = relationship("StudentAnswer", back_populates="studentans_quiz")
-    quiz_module = relationship("Modules", back_populates="module_quiz")
+
 
 class Question(Base):
     __tablename__ = "Question"

@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-SQLALCHEMY_DATABASE_URL = 'postgresql://postgres:argusadmin@localhost:5432/djangodb1'
+SQLALCHEMY_DATABASE_URL = 'postgresql://postgres:12341234@localhost:5432/django1'
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 

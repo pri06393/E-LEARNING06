@@ -11,7 +11,7 @@ class Instructor(BaseModel):
 class Courses(BaseModel):
     
     Course_name : str
-    I_id : int
+    I_id : int 
     Course_duration : int
 
 class Enrollment(BaseModel):
@@ -46,13 +46,13 @@ class ModulesCreate(BaseModel):
     Module_name:str
     
     class Config:
-        orm_mode:True
+        from_attributes = True
             
 class ModulesCourseRead(ModulesCreate):
     M_id:int
     
     class Config:
-        orm_mode:True
+        from_attributes = True
         
 
 class CoursesRead(BaseModel):
@@ -61,7 +61,7 @@ class CoursesRead(BaseModel):
     C_id:int
     course_module: List[ModulesCourseRead]
     class Config:
-        orm_mode:True   
+        from_attributes = True   
 class InstructorCreate(BaseModel):
     I_name : str
     I_age : int
@@ -69,7 +69,7 @@ class InstructorRead(Instructor):
     I_id:int
     creator:List[Courses]   #remove the I_id field later
     class Config:
-        orm_mode:True
+        from_attributes = True
 
 class CoursesCreate(Courses):
     pass
@@ -83,28 +83,28 @@ class Modules(BaseModel):
 class ModulesRead(Modules):
     M_id:int
     class Config:
-        orm_mode:True
+        from_attributes = True
         
 class EnrollmentCreate(Enrollment):
     pass
 class EnrollmentRead(Enrollment):
     E_id:int
     class Config:
-        orm_mode:True
+        from_attributes = True
         
 class ReviewCreate(Reviews):
     pass
 class ReviewRead(Reviews):
     R_id:int
     class Config:
-        orm_mode:True
+        from_attributes = True
         
 class StudentCreate(Students):
     pass
 class StudentRead(Students):
     S_id:int
     class Config:
-        orm_mode:True
+        from_attributes = True
 
 # class ResultsCreate(Results):
 #     pass
@@ -136,7 +136,7 @@ class QuestionRead(BaseModel):
     option_c:str
     option_d:str
     class Config:
-        orm_mode:True 
+        from_attributes = True 
 
 class QuizCreate(BaseModel):
     Quiz_name: str
@@ -155,7 +155,7 @@ class QuizRead(BaseModel):
     Quiz_name: str
     quiz_question : List[QuestionRead]    #this is fetched while appearing for a test
     class Config:
-        orm_mode:True  
+        from_attributes = True  
 # class QuestionRead(Question):
 #     Qs_id:int
 #     class Config:
@@ -167,23 +167,30 @@ class QuizModuleRead(BaseModel):
     Quiz_name: str
         #this is fetched while appearing for a test
     class Config:
-        orm_mode:True 
+        from_attributes = True 
 class ModulesQuizRead(ModulesCreate):
     M_id:int
-    quiz: List[QuizModuleRead]
+    quiz: List[QuizModuleRead] = []
     class Config:
-        orm_mode:True
+        from_attributes = True
 class Role(str, enum.Enum):
     Instructor = "Instructor"
     Student = "Student"       
 
-
+class ModuleContentRead(BaseModel):
+    title: str
+    description: Optional[str] = None
+    id: int
+    course_id: int
+    content_files: List[str] = []   
+    class Config:
+        from_attributes = True
     
 class User(BaseModel):
     name:str
     email:str  
     class Config:
-        orm_mode:True   
+        from_attributes = True   
         
 class UserCreate(User):
     name :str
@@ -196,7 +203,7 @@ class UserListRead(User):
     name:str
     email:str
     class Config:
-        orm_mode:True 
+        from_attributes = True 
         
 class QuizResult(BaseModel):
     score:int
@@ -215,7 +222,7 @@ class UserRead(UserBase):
     U_id: int
     role: Role
     class Config:
-        orm_mode = True
+        from_attributes = True
 class Token(BaseModel):
     access_token: str
     token_type: str
@@ -223,6 +230,3 @@ class Token(BaseModel):
 class UserLogin(BaseModel):
     email: EmailStr
     passwod:str
-
-
-
